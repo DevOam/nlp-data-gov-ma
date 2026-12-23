@@ -28,12 +28,11 @@ Ouvrir les notebooks dans Jupyter ou VS Code et les exécuter dans l'ordre. Le p
 - [PDF](rapport/Rapport_TP_NLP_Mohamed_Reda_Lakouas.pdf)
 - [Source LaTeX](rapport/Rapport_TP_NLP_Mohamed_Reda_Lakouas.tex)
 
-## Sources
+# Sources
 
 - [Portail Open Data du Maroc et API CKAN](https://data.gov.ma/fr/guide-api)
 - [Programme de développement régional Marrakech-Safi (PDF)](https://data.gov.ma/data/fr/dataset/1972d4df-531f-45b6-82cb-6cc45c280c68)
 - [Guide des musées du Maroc (Word)](https://data.gov.ma/data/fr/dataset/58999b09-b27c-4a7e-af5a-817ca91589d4)
 - [Licence des données ODbL](data/LICENSE-DATA.md)
-- Tutoriels du cours : *Natural Language Processing Recipes* (2019), chapitres 1–3.
+- Tutoriels du cours : *Natural Language Processing Recipes* (2019), chapitres 1–3
 
-Travail préparé avec une assistance IA ; les résultats proviennent de calculs réellement exécutés.
