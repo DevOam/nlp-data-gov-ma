@@ -19,7 +19,7 @@
 \begin{titlepage}
 \centering
 \vspace*{0.8cm}
-\includegraphics[width=8.5cm]{assets/logo_uiz.png}\\[0.75cm]
+\includegraphics[width=3.6cm]{assets/logo_uiz.png}\\[0.75cm]
 {\Large Université Ibn Zohr\par}
 \vspace{0.25cm}
 {\large Faculté des Sciences Appliquées d'Ouarzazate (FSAO)\par}
@@ -44,17 +44,16 @@ Mohamed Reda Lakouas & Pr. Mohamed Benaddy
 \end{tabular}
 \vfill
 {\large Année universitaire 2026--2027\par}
-\vspace{0.25cm}
-23 décembre 2026
+
 \end{titlepage}
 
 \section{Introduction}
 Dans ce TP, nous étudions les étapes qui permettent de passer de textes bruts à des représentations numériques exploitables par un algorithme. Le travail suit les trois tutoriels du module NLP : extraction, exploration et prétraitement, puis conversion du texte en caractéristiques.
 
-Le portail \href{https://data.gov.ma/}{data.gov.ma} est obligatoire. J'ai retenu comme sujet d'étude les titres et descriptions de son catalogue, car ils couvrent plusieurs domaines : économie, habitat, emploi, culture, éducation, etc. Le même corpus est utilisé dans les trois notebooks afin de pouvoir comparer les résultats.
+Le portail \href{https://data.gov.ma/}{data.gov.ma} est obligatoire. Le corpus comprend les titres et descriptions de son catalogue : économie, habitat, emploi, culture, éducation, etc. Le même corpus est utilisé dans les trois notebooks afin de pouvoir comparer les résultats.
 
 \subsection*{Sources et choix des données}
-Les données ont été récupérées le 23 décembre 2026. Le catalogue CKAN contient 760 fiches publiques, toutes avec une description. Nous avons gardé les champs nécessaires (titre, description, organisme, thèmes, formats, URL et licence), sans les champs de contact.
+Les données ont été récupérées en 2026. Le catalogue CKAN contient 760 fiches publiques, toutes avec une description. Nous avons gardé les champs nécessaires (titre, description, organisme, thèmes, formats, URL et licence), sans les champs de contact.
 
 \begin{tabular}{p{3.5cm}p{8.9cm}p{2.2cm}}
 \toprule
@@ -194,12 +193,12 @@ Pour reproduire l'expérience, installer les bibliothèques de \texttt{requireme
 
 \subsection*{Sources}
 \begin{enumerate}
-\item Portail Open Data du Maroc, \href{https://data.gov.ma/}{data.gov.ma}, catalogue consulté le 23 décembre 2026. \href{https://data.gov.ma/fr/guide-api}{Guide officiel de l'API CKAN}. Licence ODbL 1.0.
+\item Portail Open Data du Maroc, \href{https://data.gov.ma/}{data.gov.ma}, catalogue consulté en 2026. \href{https://data.gov.ma/fr/guide-api}{Guide officiel de l'API CKAN}. Licence ODbL 1.0.
 \item Région Marrakech-Safi, \href{https://data.gov.ma/data/fr/dataset/1972d4df-531f-45b6-82cb-6cc45c280c68}{Projet de programme de développement régional 2022--2027}, document PDF, 2024.
 \item Fondation Nationale des Musées, \href{https://data.gov.ma/data/fr/dataset/58999b09-b27c-4a7e-af5a-817ca91589d4}{Guide des musées du Maroc}, document Word.
 \item A. Kulkarni et A. Shivananda, \emph{Natural Language Processing Recipes}, Apress, 2019, chapitres 1 à 3 (tutoriels fournis par le professeur).
 \item Documentations : \href{https://scikit-learn.org/}{scikit-learn}, \href{https://spacy.io/}{spaCy}, \href{https://radimrehurek.com/gensim/}{Gensim}, \href{https://www.nltk.org/}{NLTK}.
 \end{enumerate}
 \subsection*{Note sur l'assistance}
-ChatGPT a apporté une aide à l'implémentation, à l'exécution, à la rédaction et à la vérification de ce document de travail. Les résultats numériques et graphiques proviennent du code exécuté sur les sources publiques indiquées ci-dessus.
+Travail préparé avec une assistance IA pour le code, l'exécution et le rapport. Les résultats sont issus des données réelles.
 \end{document}
