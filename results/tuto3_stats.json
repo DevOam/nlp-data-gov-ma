@@ -1,0 +1,77 @@
+{
+  "documents": 760,
+  "one_hot": [
+    760,
+    1327
+  ],
+  "count": [
+    760,
+    1327
+  ],
+  "ngram": [
+    760,
+    5306
+  ],
+  "cooccurrence": [
+    12,
+    12
+  ],
+  "hash": [
+    760,
+    512
+  ],
+  "tfidf": [
+    760,
+    1327
+  ],
+  "w2v_vocab": 1004,
+  "fasttext_vocab": 1004,
+  "embedding_dim": 50,
+  "oov_word": "accessibilité",
+  "oov_dimension": 50,
+  "bigrammes": [
+    [
+      "fichier présente",
+      477
+    ],
+    [
+      "montant moyen",
+      92
+    ],
+    [
+      "présente évolution",
+      72
+    ],
+    [
+      "activité détailler",
+      69
+    ],
+    [
+      "titre année",
+      66
+    ],
+    [
+      "présente activité",
+      61
+    ],
+    [
+      "présente liste",
+      57
+    ],
+    [
+      "bds ligne",
+      53
+    ],
+    [
+      "consulter bds",
+      53
+    ],
+    [
+      "information consulter",
+      53
+    ]
+  ],
+  "reference_tfidf": "Guide d'application des règles d'accessibilité",
+  "closest_tfidf": "Guide de prescription d’exigences d’application des normes dans les marchés publics",
+  "cosine": 0.32186221034602214
+}

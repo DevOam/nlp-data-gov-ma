@@ -1,0 +1,61 @@
+{
+  "documents_initial": 760,
+  "documents_fr": 760,
+  "documents_nettoyes": 760,
+  "mots_bruts": 24666,
+  "mots_nettoyes": 14193,
+  "vocabulaire_brut": 1744,
+  "vocabulaire_nettoye": 1327,
+  "longueur_moy": 32.455263157894734,
+  "top_mots": [
+    [
+      "fichier",
+      482
+    ],
+    [
+      "présente",
+      479
+    ],
+    [
+      "région",
+      321
+    ],
+    [
+      "activité",
+      208
+    ],
+    [
+      "période",
+      182
+    ],
+    [
+      "liste",
+      144
+    ],
+    [
+      "année",
+      130
+    ],
+    [
+      "indicateurs",
+      121
+    ],
+    [
+      "prix",
+      111
+    ],
+    [
+      "construction",
+      108
+    ],
+    [
+      "unités",
+      100
+    ],
+    [
+      "évolution",
+      99
+    ]
+  ],
+  "corrections_suggerees": 7
+}

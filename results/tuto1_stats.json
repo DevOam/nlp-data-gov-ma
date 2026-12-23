@@ -1,0 +1,13 @@
+{
+  "fiches": 760,
+  "identifiants_uniques": 760,
+  "descriptions_vides": 0,
+  "pages_pdf": 40,
+  "caracteres_pdf": 44472,
+  "paragraphes_docx": 739,
+  "tableaux_docx": 0,
+  "cellules_docx": 0,
+  "fiches_html": 20,
+  "pdf_sha256": "49135f9355f89d2929b5022ae8c65174c89cde5a3d0d10a9f6043be040cb6aab",
+  "docx_sha256": "127a501c8f9c913e50bd5a443eb486665f48f6da530e0f09eb2f01561184b9fa"
+}

@@ -1,0 +1,16 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+data/pdr_marrakech_safi.pdf
+data/guide_musees.docx
+data/catalog_page.html
+results/*.model
+results/*.model.*
+results/*.kv
+results/*.kv.*
+rapport/*.aux
+rapport/*.log
+rapport/*.out
+rapport/*.toc
+rapport/*.synctex.gz
+.DS_Store

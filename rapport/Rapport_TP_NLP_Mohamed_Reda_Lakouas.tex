@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\geometry{top=2cm,bottom=2cm,left=2.35cm,right=2.35cm}
+\definecolor{bleu}{HTML}{194666}
+\hypersetup{colorlinks=true,linkcolor=bleu,urlcolor=bleu,pdftitle={TP NLP : Extraction, exploration et conversion des données},pdfauthor={Mohamed Reda Lakouas}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\fiche}[1]{\texttt{#1}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+\includegraphics[width=8.5cm]{assets/logo_uiz.png}\\[0.75cm]
+{\Large Université Ibn Zohr\par}
+\vspace{0.25cm}
+{\large Faculté des Sciences Appliquées d'Ouarzazate (FSAO)\par}
+\vspace{0.4cm}
+{\large Master Intelligence Artificielle et Applications (IAA)\par}
+\vspace{1.9cm}
+\textcolor{bleu}{\rule{\textwidth}{1.2pt}}\\[0.55cm]
+{\Large\bfseries Rapport de travaux pratiques\par}
+\vspace{0.45cm}
+{\LARGE\bfseries Traitement automatique du langage naturel\par}
+\vspace{0.3cm}
+{\large Extraction, exploration et conversion des données textuelles\par}
+\vspace{0.25cm}
+{\normalsize Application aux données ouvertes du Maroc\par}
+\vspace{0.55cm}
+\textcolor{bleu}{\rule{\textwidth}{1.2pt}}
+\vspace{1.5cm}
+
+\begin{tabular}{p{6.8cm}p{6.8cm}}
+\textbf{Étudiant :} & \textbf{Enseignant :}\\
+Mohamed Reda Lakouas & Pr. Mohamed Benaddy
+\end{tabular}
+\vfill
+{\large Année universitaire 2026--2027\par}
+\vspace{0.25cm}
+23 décembre 2026
+\end{titlepage}
+
+\section{Introduction}
+Dans ce TP, nous étudions les étapes qui permettent de passer de textes bruts à des représentations numériques exploitables par un algorithme. Le travail suit les trois tutoriels du module NLP : extraction, exploration et prétraitement, puis conversion du texte en caractéristiques.
+
+Le portail \href{https://data.gov.ma/}{data.gov.ma} est obligatoire. J'ai retenu comme sujet d'étude les titres et descriptions de son catalogue, car ils couvrent plusieurs domaines : économie, habitat, emploi, culture, éducation, etc. Le même corpus est utilisé dans les trois notebooks afin de pouvoir comparer les résultats.
+
+\subsection*{Sources et choix des données}
+Les données ont été récupérées le 23 décembre 2026. Le catalogue CKAN contient 760 fiches publiques, toutes avec une description. Nous avons gardé les champs nécessaires (titre, description, organisme, thèmes, formats, URL et licence), sans les champs de contact.
+
+\begin{tabular}{p{3.5cm}p{8.9cm}p{2.2cm}}
+\toprule
+\textbf{Source} & \textbf{Document ou ressource} & \textbf{Format}\\
+\midrule
+Portail CKAN & Catalogue des jeux de données & JSON\\
+Région Marrakech-Safi & Synthèse du programme de développement régional 2022--2027 (2024) & PDF\\
+Fondation Nationale des Musées & Guide des musées du Maroc & DOCX\\
+Portail data.gov.ma & Première page de résultats du catalogue & HTML\\
+\bottomrule
+\end{tabular}
+
+\section{Tutoriel 1 : extraction}
+\subsection*{Méthodes}
+\begin{enumerate}
+\item L'API CKAN \texttt{package\_search} fournit les métadonnées du catalogue en JSON. On conserve un instantané pour avoir une base stable.
+\item PyMuPDF extrait le texte du PDF, page par page.
+\item \texttt{python-docx} extrait les paragraphes et, s'ils existent, les cellules des tableaux du fichier Word.
+\item \texttt{json.load} transforme le JSON en objets Python, puis Pandas crée un DataFrame.
+\item BeautifulSoup lit le HTML et identifie le titre, les liens et les balises du portail.
+\item Les expressions régulières servent à retrouver les années et nettoyer les espaces. On compare \texttt{match}, \texttt{search}, \texttt{findall}, \texttt{split}, \texttt{sub} et \texttt{finditer}.
+\item Les chaînes sont manipulées par indexation, découpage, remplacement, concaténation et recherche.
+\item Le scraping de la première page extrait les titres visibles et les URL des 20 jeux affichés, exportés en CSV.
+\end{enumerate}
+\newpage
+\subsection*{Résultats de l'extraction}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Indicateur mesuré} & \textbf{Résultat}\\
+\midrule
+Fiches du catalogue & 760\\
+Identifiants uniques & 760\\
+Descriptions vides & 0\\
+Pages du document PDF & 40\\
+Caractères extraits du PDF & 44\,472\\
+Paragraphes non vides du Word & 739\\
+Tableaux du Word & 0\\
+Titres extraits de la page HTML & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le PDF et le Word sont des documents réels du portail, pas des fichiers créés pour l'expérience. L'absence de tableau dans le DOCX signifie simplement que ce guide organise son contenu en paragraphes. La page HTML n'affiche que 20 résultats, alors que l'API permet de récupérer le catalogue complet.
+
+\section{Tutoriel 2 : exploration et prétraitement}
+Pour éviter qu'un même terme soit représenté de plusieurs façons, nous appliquons les transformations suivantes :
+\begin{itemize}
+\item minuscules, suppression de la ponctuation et des espaces supplémentaires ;
+\item suppression des mots vides français et standardisation des sigles (PDR, SRAT, PME) ;
+\item suggestions de correction orthographique en français, sans modification automatique des noms propres ;
+\item tokenisation Unicode, comparaison du stemming Snowball et de la lemmatisation spaCy ;
+\item exploration par distributions, fréquences de mots et nuage de mots ;
+\item mise en place d'un pipeline final, puis sauvegarde du corpus nettoyé.
+\end{itemize}
+
+Le corpus est majoritairement en alphabet latin. Nous utilisons un lemmatiseur français par dictionnaire, adapté à ce TP mais qui peut confondre un nom et un verbe (par exemple « données » et « donner »). La comparaison avec les radicaux Snowball permet de comprendre cette différence.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Indicateur} & \textbf{Avant} & \textbf{Après}\\
+\midrule
+Documents & 760 & 760\\
+Nombre de mots & 24\,666 & 14\,193\\
+Vocabulaire distinct & 1\,744 & 1\,327\\
+\bottomrule
+\end{tabular}
+\end{center}
+La longueur moyenne avant prétraitement est d'environ 32,46 mots par document. Le pipeline réduit le nombre total de mots d'environ 42,5\,\%, sans supprimer les fiches. Sept suggestions orthographiques ont été observées dans l'échantillon examiné ; elles ne sont pas automatiquement appliquées.
+
+\newpage
+\subsection*{Analyse exploratoire}
+\begin{center}
+\includegraphics[width=\textwidth]{../results/exploration.png}\\
+{\small Figure 1 : Distribution des longueurs et mots fréquents après retrait des mots vides.}
+\end{center}
+Dans les descriptions, les mots \emph{fichier} (482 occurrences), \emph{présente} (479) et \emph{région} (321) arrivent en tête après exclusion des mots vides et des mots de trois lettres ou moins. Les deux premiers indiquent que beaucoup de fiches utilisent une formulation administrative similaire.
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{../results/nuage_mots.png}\\
+{\small Figure 2 : Nuage de mots, calculé à partir des fréquences du corpus.}
+\end{center}
+Le nuage de mots donne une vue rapide, mais les fréquences ne suffisent pas à mesurer l'importance d'un mot pour un document. C'est ce que nous allons étudier avec le TF-IDF.
+
+\newpage
+\section{Tutoriel 3 : conversion en caractéristiques}
+\subsection*{Vecteurs de mots et de documents}
+On transforme le corpus nettoyé en matrices numériques. Chaque ligne représente un document pour les méthodes ci-dessous, sauf la matrice de cooccurrence qui représente des relations entre mots.
+
+\begin{center}
+\begin{tabular}{p{4.1cm}r p{7.6cm}}
+\toprule
+\textbf{Méthode} & \textbf{Dimensions} & \textbf{Principe}\\
+\midrule
+One-hot / présence & $760\times 1327$ & Présence ou absence d'un mot.\\
+CountVectorizer & $760\times 1327$ & Nombre d'occurrences par mot.\\
+N-grammes (1,2) & $760\times 5306$ & Mots seuls et paires consécutives.\\
+Cooccurrence & $12\times 12$ & Paires adjacentes sur les 12 termes les plus fréquents.\\
+HashingVectorizer & $760\times 512$ & Projection par hachage, dimension fixée.\\
+TF-IDF & $760\times 1327$ & Fréquence pondérée par la rareté dans le corpus.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le premier bigramme, « fichier présente », apparaît 477 fois. Les n-grammes augmentent la dimension du vocabulaire mais gardent une partie du contexte.
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{../results/cooccurrence.png}\\
+{\small Figure 3 : Cooccurrences de mots adjacents dans le corpus.}
+\end{center}
+La similarité cosinus sur la matrice TF-IDF a associé le \emph{Guide d'application des règles d'accessibilité} au \emph{Guide de prescription d'exigences d'application des normes dans les marchés publics} (score 0,322). C'est une proximité textuelle, pas une classification ni une mesure d'exactitude.
+
+\newpage
+\subsection*{Word2Vec et FastText}
+Les deux modes Word2Vec (Skip-gram et CBOW) sont entraînés avec une dimension de 50, une fenêtre de 3, une fréquence minimale de 2, 40 époques et une graine fixée. Le vocabulaire de chaque modèle comporte 1\,004 mots. Le tutoriel utilise des exemples anglais ; notre entraînement est fait sur les données du portail en français. Les modèles sont enregistrés et rechargés pour vérifier que les vecteurs sont conservés.
+
+\begin{center}
+\includegraphics[width=0.83\textwidth]{../results/word2vec_tsne.png}\\
+{\small Figure 4 : Projection t-SNE des termes fréquents du modèle Skip-gram.}
+\end{center}
+
+FastText prend aussi en compte les sous-mots (fragments de caractères). Le mot réel « accessibilité », de fréquence 1, est exclu du vocabulaire explicite du modèle. Word2Vec ne peut pas fournir son vecteur, tandis que FastText construit un vecteur de 50 composantes. Cette expérience montre un avantage de FastText pour certains mots rares ; elle ne prouve pas que ce vecteur représente parfaitement leur sens.
+
+\section{Conclusion}
+Les trois tutoriels ont permis de construire une chaîne NLP complète, de l'extraction de sources hétérogènes jusqu'à l'encodage numérique. Je retiens surtout que le choix de la représentation dépend de l'objectif : le comptage est simple, le TF-IDF est utile pour comparer des documents, et les embeddings peuvent capturer certaines relations lexicales. Le corpus reste limité à des métadonnées, donc les résultats ne doivent pas être généralisés à tous les textes français.
+
+\newpage
+\section*{Reproductibilité et références}
+Le projet est composé de trois notebooks indépendants dans un même dépôt, conformément à la consigne. Le deuxième régénère le corpus nettoyé ; le troisième utilise ce résultat. Les 31 cellules de code ont été réellement exécutées, les sorties et graphiques conservés dans les notebooks. Les fichiers JSON de résultats contiennent les valeurs utilisées dans ce rapport.
+
+\begin{itemize}
+\item \texttt{Tuto\_1\_Data\_extraction.ipynb} : extraction (8 recettes).
+\item \texttt{Tuto\_2\_Data\_exploring.ipynb} : exploration et traitement (10 recettes).
+\item \texttt{Tuto\_3\_Converting\_Features.ipynb} : conversion en caractéristiques (8 recettes).
+\end{itemize}
+Pour reproduire l'expérience, installer les bibliothèques de \texttt{requirements.txt} et exécuter les notebooks dans l'ordre 1, 2 et 3. Les documents PDF et Word originaux, ainsi que la page HTML, sont téléchargés depuis les URL publiques si le cache est absent. Le corpus de référence est conservé dans \texttt{data/catalogue.json}. 
+
+\subsection*{Sources}
+\begin{enumerate}
+\item Portail Open Data du Maroc, \href{https://data.gov.ma/}{data.gov.ma}, catalogue consulté le 23 décembre 2026. \href{https://data.gov.ma/fr/guide-api}{Guide officiel de l'API CKAN}. Licence ODbL 1.0.
+\item Région Marrakech-Safi, \href{https://data.gov.ma/data/fr/dataset/1972d4df-531f-45b6-82cb-6cc45c280c68}{Projet de programme de développement régional 2022--2027}, document PDF, 2024.
+\item Fondation Nationale des Musées, \href{https://data.gov.ma/data/fr/dataset/58999b09-b27c-4a7e-af5a-817ca91589d4}{Guide des musées du Maroc}, document Word.
+\item A. Kulkarni et A. Shivananda, \emph{Natural Language Processing Recipes}, Apress, 2019, chapitres 1 à 3 (tutoriels fournis par le professeur).
+\item Documentations : \href{https://scikit-learn.org/}{scikit-learn}, \href{https://spacy.io/}{spaCy}, \href{https://radimrehurek.com/gensim/}{Gensim}, \href{https://www.nltk.org/}{NLTK}.
+\end{enumerate}
+\subsection*{Note sur l'assistance}
+ChatGPT a apporté une aide à l'implémentation, à l'exécution, à la rédaction et à la vérification de ce document de travail. Les résultats numériques et graphiques proviennent du code exécuté sur les sources publiques indiquées ci-dessus.
+\end{document}
